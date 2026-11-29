@@ -1,10 +1,12 @@
 {
-  "name": "Control de Gastos",
-  "short_name": "Gastos",
+  "name": "Control Financiero Pro",
+  "short_name": "Control Pro",
+  "description": "PWA inteligente para control de gastos, ingresos, presupuestos, metas de ahorro y cuotas.",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#0f172a",
-  "theme_color": "#2563eb",
+  "orientation": "portrait-primary",
+  "background_color": "#0c1211",
+  "theme_color": "#0d9488",
   "icons": [
     {
       "src": "https://cdn-icons-png.flaticon.com/512/550/550138.png",
