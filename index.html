@@ -1,610 +1,318 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-theme="dark" data-palette="aurora">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Control Financiero Pro: PWA moderna e interactiva para gestionar ingresos, gastos, presupuestos por categoría, metas de ahorro y cuotas de tarjeta de crédito.">
-  <title>Control Financiero Pro — Gestión Inteligente de Gastos</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <meta name="description" content="Control Financiero Pro: PWA rápida y estática para registrar tus gastos e ingresos con tus bancos y tarjetas de crédito.">
+  <title>Control Financiero Pro</title>
   <link rel="manifest" href="manifest.json">
-  <meta name="theme-color" content="#0d9488">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png">
+  <link rel="apple-touch-icon" sizes="512x512" href="assets/icon-512.png">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#080b14">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
   <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
   <div class="app-shell">
-    <!-- SIDEBAR (Desktop) -->
-    <aside class="sidebar" aria-label="Navegación principal">
-      <div class="brand">
-        <div class="brand-mark">CF</div>
-        <div class="brand-text">
-          <h1>Control Pro</h1>
-          <span>Finanzas Personales</span>
-        </div>
+    <!-- FIXED TOP HEADER -->
+    <header class="app-header">
+      <div class="month-pill-wrap">
+        <span aria-hidden="true">📅</span>
+        <input type="month" id="global-month" class="month-pill-input" aria-label="Mes de consulta">
       </div>
-
-      <nav class="nav-list">
-        <button class="nav-item active" data-nav="resumen" id="nav-resumen">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>
-          <span>Resumen</span>
-        </button>
-        <button class="nav-item" data-nav="movimientos" id="nav-movimientos">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
-          <span>Movimientos</span>
-        </button>
-        <button class="nav-item" data-nav="metas" id="nav-metas">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>
-          <span>Presupuestos y Metas</span>
-        </button>
-        <button class="nav-item" data-nav="cuotas" id="nav-cuotas">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
-          <span>Cuotas y Recurrentes</span>
-        </button>
-        <button class="nav-item" data-nav="ajustes" id="nav-ajustes">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
-          <span>Ajustes y Respaldo</span>
-        </button>
-      </nav>
-
-      <div class="sidebar-footer">
-        <button class="btn-primary-cta" id="btn-new-tx-sidebar" onclick="App.openTxModal()">
-          <span>+ Nuevo Movimiento</span>
-        </button>
+      <div class="header-actions">
+        <button class="circle-btn" id="theme-toggle-btn" onclick="App.toggleTheme()" aria-label="Cambiar tema">☀️</button>
       </div>
-    </aside>
+    </header>
 
-    <!-- MAIN CONTENT -->
-    <main class="main-content">
-      <!-- Top Bar -->
-      <header class="top-bar">
-        <div class="page-title-wrap">
-          <h2 id="page-heading">Resumen Financiero</h2>
-          <p id="page-subheading">Panorama general de tus ingresos, gastos y salud financiera</p>
-        </div>
+    <!-- INTERNAL SCROLL BODY -->
+    <main class="app-body" id="app-body">
+      <h1 style="position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0);">Control Financiero Pro</h1>
 
-        <div class="top-controls">
-          <div class="period-pills" role="group" aria-label="Período de consulta">
-            <button class="period-pill" data-period="week">Semana</button>
-            <button class="period-pill active" data-period="month">Mes</button>
-            <button class="period-pill" data-period="all">Histórico</button>
-          </div>
-          <input type="month" id="global-month" class="month-picker" aria-label="Mes de consulta">
-          <button class="icon-btn" id="quick-theme-btn" onclick="App.toggleQuickTheme()" title="Cambiar tema">🌙</button>
-        </div>
-      </header>
-
-      <!-- ================= VIEW 1: RESUMEN ================= -->
-      <section id="view-resumen" class="view-section active">
-        <!-- Hero Card -->
+      <!-- ================= TAB 1: INICIO ================= -->
+      <section id="view-inicio" class="view active">
+        <!-- Hero Balance Card -->
         <div class="hero-card">
           <div class="hero-top">
             <div>
-              <div class="hero-label" id="hero-period-label">Balance Neto</div>
+              <div class="hero-label">Balance Neto</div>
               <div class="hero-amount mono" id="hero-net">+$0</div>
             </div>
-            <div class="hero-delta" id="hero-delta">Primer mes registrado</div>
+            <span class="hero-badge mono" id="hero-badge">Ahorro 0%</span>
           </div>
 
-          <div class="hero-kpis">
+          <div class="hero-split">
             <div>
-              <div class="hero-kpi-label">Ingresos</div>
-              <div class="hero-kpi-val pos mono" id="hero-income">+$0</div>
+              <div class="hero-stat-label">Ingresos</div>
+              <div class="hero-stat-val inc mono" id="hero-income">+$0</div>
             </div>
             <div>
-              <div class="hero-kpi-label">Gastos</div>
-              <div class="hero-kpi-val neg mono" id="hero-expense">-$0</div>
-            </div>
-            <div>
-              <div class="hero-kpi-label">Tasa de Ahorro</div>
-              <div class="hero-kpi-val mono" id="hero-savings">0%</div>
-            </div>
-            <div>
-              <div class="hero-kpi-label">Promedio Diario</div>
-              <div class="hero-kpi-val mono" id="hero-daily">$0</div>
+              <div class="hero-stat-label">Gastos</div>
+              <div class="hero-stat-val exp mono" id="hero-expense">-$0</div>
             </div>
           </div>
 
-          <div class="hero-budget-wrap">
-            <div class="hero-budget-header">
-              <span id="hero-budget-text">Sin presupuesto mensual asignado</span>
+          <div class="hero-budget">
+            <div class="hero-budget-row">
+              <span id="hero-budget-text">Sin presupuesto asignado</span>
               <span class="mono" id="hero-budget-pct">—</span>
             </div>
             <div class="progress-track">
-              <div class="progress-fill" id="hero-budget-fill" style="width:0%"></div>
+              <div class="progress-fill" id="hero-budget-fill" style="width:0%;"></div>
             </div>
           </div>
         </div>
 
-        <!-- Smart Financial Insights -->
-        <div class="insights-grid">
-          <div class="insight-card">
-            <div class="insight-label"><span>Estructura (Regla 50/30/20)</span><span>⚖️</span></div>
-            <div class="insight-value" id="insight-fixed-val">0% Fijo · 100% Var</div>
-            <div class="insight-hint" id="insight-fixed-hint">Registra gastos para analizar tu estructura</div>
-          </div>
-          <div class="insight-card">
-            <div class="insight-label"><span>Proyección Cierre de Mes</span><span>📈</span></div>
-            <div class="insight-value mono" id="insight-proj-val">$0</div>
-            <div class="insight-hint" id="insight-proj-hint">Basado en tu ritmo diario</div>
-          </div>
-          <div class="insight-card">
-            <div class="insight-label"><span>Categoría Principal</span><span>🏷️</span></div>
-            <div class="insight-value" id="insight-top-val">Sin datos</div>
-            <div class="insight-hint" id="insight-top-hint">Añade tu primer movimiento</div>
-          </div>
-        </div>
-
-        <!-- Charts Row -->
-        <div class="grid-asym section-gap">
-          <div class="card">
-            <div class="card-header">
-              <div>
-                <h3 class="card-title">Flujo de Caja (Últimos 6 Meses)</h3>
-                <p class="card-subtitle">Ingresos vs. Gastos y tendencia de balance neto</p>
-              </div>
-            </div>
-            <div class="chart-container">
-              <canvas id="cashflow-chart"></canvas>
-            </div>
-          </div>
-
-          <div class="card">
-            <div class="card-header">
-              <div>
-                <h3 class="card-title">Por Categoría</h3>
-                <p class="card-subtitle">Haz clic en un segmento para filtrar</p>
-              </div>
-              <div class="chart-toggle">
-                <button id="chart-toggle-gasto" class="active" onclick="App.setChartType('gasto')">Gastos</button>
-                <button id="chart-toggle-ingreso" onclick="App.setChartType('ingreso')">Ingresos</button>
-              </div>
-            </div>
-            <div class="chart-container" style="height:220px;">
-              <canvas id="category-chart"></canvas>
-            </div>
-          </div>
-        </div>
-
-        <!-- Breakdown + Wallets & Recent -->
-        <div class="grid-2">
-          <div class="card">
-            <div class="card-header">
-              <div>
-                <h3 class="card-title">Desglose Interactivo</h3>
-                <p class="card-subtitle">Toca cualquier categoría para ver sus movimientos</p>
-              </div>
-            </div>
-            <div id="resumen-category-breakdown" class="cat-breakdown-list"></div>
-          </div>
-
-          <div style="display:flex; flex-direction:column; gap:18px;">
-            <div class="card" style="margin-bottom:0;">
-              <div class="card-header">
-                <h3 class="card-title">Gastos por Medio de Pago</h3>
-              </div>
-              <div id="wallets-grid" class="wallet-grid"></div>
-            </div>
-
-            <div class="card" style="margin-bottom:0;">
-              <div class="card-header">
-                <h3 class="card-title">Últimos Movimientos</h3>
-                <button class="btn btn-outline btn-sm" onclick="App.switchView('movimientos')">Ver todos</button>
-              </div>
-              <div id="resumen-recent-list"></div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ================= VIEW 2: MOVIMIENTOS ================= -->
-      <section id="view-movimientos" class="view-section">
+        <!-- Quick Entry Card -->
         <div class="card">
-          <div class="card-header">
-            <div>
-              <h3 class="card-title">Filtros y Búsqueda</h3>
-              <p class="card-subtitle" id="movimientos-count">0 movimientos</p>
-            </div>
-            <button class="btn btn-accent btn-sm" onclick="App.openTxModal()">+ Registrar</button>
+          <div class="type-toggle">
+            <button type="button" id="tab-gasto" class="active-expense" onclick="App.setFormType('gasto')">Gasto</button>
+            <button type="button" id="tab-ingreso" onclick="App.setFormType('ingreso')">Ingreso</button>
           </div>
 
-          <div class="filters-bar">
-            <div class="search-box">
-              <span class="search-icon">🔍</span>
-              <input type="text" id="filter-search" placeholder="Buscar por descripción, categoría o método...">
-            </div>
-            <select id="filter-type" class="filter-select" aria-label="Tipo">
-              <option value="all">Todos los tipos</option>
-              <option value="gasto">Solo Gastos</option>
-              <option value="ingreso">Solo Ingresos</option>
-            </select>
-            <select id="filter-category" class="filter-select" aria-label="Categoría">
-              <option value="all">Todas las categorías</option>
-            </select>
-            <select id="filter-method" class="filter-select" aria-label="Método de pago">
-              <option value="all">Todos los medios</option>
-              <option value="Efectivo">Efectivo</option>
-              <option value="Transferencia / Débito">Nequi / Débito</option>
-              <option value="Crédito">Tarjeta Crédito</option>
-            </select>
-            <select id="filter-nature" class="filter-select" aria-label="Naturaleza">
-              <option value="all">Fijo y Variable</option>
-              <option value="Fijo">Solo Fijos</option>
-              <option value="Variable">Solo Variables</option>
-            </select>
-            <select id="filter-sort" class="filter-select" aria-label="Ordenar por">
-              <option value="newest">Más recientes</option>
-              <option value="oldest">Más antiguos</option>
-              <option value="highest">Mayor monto</option>
-              <option value="lowest">Menor monto</option>
-            </select>
-          </div>
-
-          <div id="active-filter-banner" class="active-filter-banner" style="display:none;">
-            <span id="active-filter-text">Filtros activos</span>
-            <button class="btn btn-outline btn-sm" onclick="App.clearFilters()">Limpiar filtros</button>
-          </div>
-
-          <div id="movimientos-list"></div>
-        </div>
-      </section>
-
-      <!-- ================= VIEW 3: PRESUPUESTOS Y METAS ================= -->
-      <section id="view-metas" class="view-section">
-        <div class="card">
-          <div class="card-header">
-            <div>
-              <h3 class="card-title">Presupuesto Mensual Global</h3>
-              <p class="card-subtitle">Define tu tope máximo de gasto para el mes seleccionado</p>
-            </div>
-          </div>
-          <div style="max-width:340px;">
-            <label for="overall-budget-input" style="font-size:0.78rem; font-weight:700; color:var(--text-secondary); display:block; margin-bottom:6px;">Límite mensual de gastos</label>
-            <input type="number" id="overall-budget-input" class="form-control mono" placeholder="Ej. 2800000" onchange="App.updateOverallBudget(this.value)">
-          </div>
-        </div>
-
-        <div class="card">
-          <div class="card-header">
-            <div>
-              <h3 class="card-title">Límites por Categoría</h3>
-              <p class="card-subtitle">Asigna un tope individual a tus categorías clave y monitorea tu avance</p>
-            </div>
-          </div>
-          <div id="category-budgets-grid" class="grid-3"></div>
-        </div>
-
-        <div class="card">
-          <div class="card-header">
-            <div>
-              <h3 class="card-title">Metas de Ahorro</h3>
-              <p class="card-subtitle">Visualiza tu progreso y registra abonos hacia tus objetivos</p>
-            </div>
-            <button class="btn btn-accent btn-sm" onclick="App.openGoalModal()">+ Nueva Meta</button>
-          </div>
-          <div id="goals-grid" class="grid-3"></div>
-        </div>
-      </section>
-
-      <!-- ================= VIEW 4: CUOTAS Y RECURRENTES ================= -->
-      <section id="view-cuotas" class="view-section">
-        <div class="grid-2 section-gap">
-          <div class="card">
-            <div class="card-header">
+          <form id="quick-form">
+            <div class="form-grid-2">
               <div>
-                <h3 class="card-title">Control de Cuotas (Tarjeta de Crédito)</h3>
-                <p class="card-subtitle">Cálculo automático de cuotas mensuales y saldo pendiente</p>
+                <label class="field-label" for="q-amount">Monto ($)</label>
+                <input type="number" id="q-amount" class="input-control mono" inputmode="decimal" step="any" placeholder="0" required>
               </div>
-            </div>
-            <div class="grid-2" style="margin-bottom:16px;">
-              <div class="wallet-item">
-                <div class="wallet-name">Carga Mensual Activa</div>
-                <div class="wallet-amount mono" style="color:var(--expense);" id="credit-monthly-total">$0</div>
-              </div>
-              <div class="wallet-item">
-                <div class="wallet-name">Saldo Restante Estimado</div>
-                <div class="wallet-amount mono" id="credit-remaining-total">$0</div>
-              </div>
-            </div>
-            <div id="installments-list"></div>
-          </div>
-
-          <div class="card">
-            <div class="card-header">
               <div>
-                <h3 class="card-title">Plantillas Recurrentes</h3>
-                <p class="card-subtitle">Registra pagos o ingresos fijos del mes en un solo clic</p>
-              </div>
-              <button class="btn btn-accent btn-sm" onclick="App.openRecurringModal()">+ Nueva Plantilla</button>
-            </div>
-            <div id="recurring-list"></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ================= VIEW 5: AJUSTES Y RESPALDO ================= -->
-      <section id="view-ajustes" class="view-section">
-        <div class="grid-2 section-gap">
-          <div class="card">
-            <div class="card-header">
-              <div>
-                <h3 class="card-title">Apariencia y Colores</h3>
-                <p class="card-subtitle">Personaliza el tema visual y la paleta principal</p>
+                <label class="field-label" for="q-category">Categoría</label>
+                <select id="q-category" class="input-control" required></select>
               </div>
             </div>
 
-            <div class="form-group">
-              <label>Modo de Tema</label>
-              <div class="swatch-grid">
-                <button class="swatch-btn" data-theme-opt="light" onclick="App.setTheme('light')">☀️ Claro</button>
-                <button class="swatch-btn" data-theme-opt="dark" onclick="App.setTheme('dark')">🌙 Oscuro</button>
-                <button class="swatch-btn" data-theme-opt="auto" onclick="App.setTheme('auto')">💻 Automático</button>
-              </div>
+            <div class="quick-chips">
+              <button type="button" class="chip mono" onclick="App.addQuickChip(5000)">+5k</button>
+              <button type="button" class="chip mono" onclick="App.addQuickChip(10000)">+10k</button>
+              <button type="button" class="chip mono" onclick="App.addQuickChip(20000)">+20k</button>
+              <button type="button" class="chip mono" onclick="App.addQuickChip(50000)">+50k</button>
+              <button type="button" class="chip mono" onclick="App.addQuickChip(100000)">+100k</button>
             </div>
 
-            <div class="form-group">
-              <label>Paleta de Color</label>
-              <div class="swatch-grid">
-                <button class="swatch-btn" data-accent-opt="esmeralda" onclick="App.setAccent('esmeralda')">
-                  <span class="swatch-dot" style="background:#0d9488;"></span> Esmeralda
-                </button>
-                <button class="swatch-btn" data-accent-opt="oceano" onclick="App.setAccent('oceano')">
-                  <span class="swatch-dot" style="background:#1d4ed8;"></span> Océano
-                </button>
-                <button class="swatch-btn" data-accent-opt="terracota" onclick="App.setAccent('terracota')">
-                  <span class="swatch-dot" style="background:#c2410c;"></span> Terracota
-                </button>
-                <button class="swatch-btn" data-accent-opt="bosque" onclick="App.setAccent('bosque')">
-                  <span class="swatch-dot" style="background:#15803d;"></span> Bosque
-                </button>
+            <!-- Collapsible Bank Cubitos Trigger -->
+            <label class="field-label">Banco / Medio de Pago</label>
+            <button type="button" id="bank-trigger" class="bank-trigger" onclick="App.toggleBankDrawer()">
+              <div class="bank-trigger-left">
+                <div class="bank-trigger-logo" id="bank-trigger-logo"></div>
+                <div class="bank-trigger-text">
+                  <div class="bank-trigger-name" id="bank-trigger-name">Nequi</div>
+                  <div class="bank-trigger-sub" id="bank-trigger-sub">Toca para desplegar bancos</div>
+                </div>
               </div>
+              <span class="bank-chevron">▼</span>
+            </button>
+
+            <!-- Collapsible Bank Cubitos Drawer -->
+            <div id="bank-drawer" class="bank-drawer">
+              <div class="bank-drawer-inner" id="bank-drawer-grid"></div>
             </div>
 
-            <div class="form-group" style="margin-bottom:0;">
-              <label for="currency-select">Moneda y Formato</label>
-              <select id="currency-select" class="form-control" onchange="App.setCurrency(this.value)">
-                <option value="COP">COP ($) — Peso Colombiano</option>
-                <option value="MXN">MXN ($) — Peso Mexicano</option>
-                <option value="USD">USD ($) — Dólar Estadounidense</option>
-                <option value="EUR">EUR (€) — Euro</option>
+            <!-- Credit Installments (auto-opens when TC selected) -->
+            <div id="installments-box" class="installments-box" style="display:none;">
+              <label class="field-label" for="q-installments">Cuotas Tarjeta de Crédito</label>
+              <select id="q-installments" class="input-control">
+                <option value="1">1 Cuota (sin diferir)</option>
+                <option value="2">2 Cuotas</option>
+                <option value="3">3 Cuotas</option>
+                <option value="6">6 Cuotas</option>
+                <option value="12">12 Cuotas</option>
+                <option value="18">18 Cuotas</option>
+                <option value="24">24 Cuotas</option>
               </select>
+              <div id="installment-preview" class="installment-preview"></div>
             </div>
+
+            <div style="margin-bottom:6px;">
+              <label class="field-label" for="q-desc">Descripción</label>
+              <input type="text" id="q-desc" class="input-control" placeholder="Ej. Almuerzo, Gasolina, Mercado...">
+            </div>
+
+            <button type="button" id="extra-toggle-btn" class="extra-toggle-btn" onclick="App.toggleExtraOptions()">+ Fecha y Fijo/Variable</button>
+
+            <div id="extra-options-wrap" class="form-grid-2" style="display:none;">
+              <div>
+                <label class="field-label" for="q-date">Fecha</label>
+                <input type="date" id="q-date" class="input-control">
+              </div>
+              <div>
+                <label class="field-label" for="q-nature">Tipo</label>
+                <select id="q-nature" class="input-control">
+                  <option value="Variable">Variable</option>
+                  <option value="Fijo">Fijo</option>
+                </select>
+              </div>
+            </div>
+
+            <button type="submit" id="q-submit-btn" class="btn-ai">Guardar Gasto</button>
+          </form>
+        </div>
+
+        <!-- Movements Card -->
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Movimientos</h2>
+            <span class="mono" style="font-size:0.78rem; color:var(--text-muted);" id="tx-count">0</span>
           </div>
 
-          <div class="card">
-            <div class="card-header">
-              <div>
-                <h3 class="card-title">Crear Categoría Personalizada</h3>
-                <p class="card-subtitle">Añade nuevas categorías con tu propio icono y color</p>
-              </div>
-            </div>
-            <form id="custom-cat-form">
-              <div class="grid-2" style="margin-bottom:12px;">
-                <div>
-                  <label for="custom-cat-name" style="font-size:0.78rem; font-weight:700; color:var(--text-secondary); display:block; margin-bottom:4px;">Nombre</label>
-                  <input type="text" id="custom-cat-name" class="form-control" placeholder="Ej. Mascotas" required>
-                </div>
-                <div>
-                  <label for="custom-cat-type" style="font-size:0.78rem; font-weight:700; color:var(--text-secondary); display:block; margin-bottom:4px;">Tipo</label>
-                  <select id="custom-cat-type" class="form-control">
-                    <option value="gasto">Gasto</option>
-                    <option value="ingreso">Ingreso</option>
-                  </select>
-                </div>
-              </div>
-              <div class="grid-2" style="margin-bottom:14px;">
-                <div>
-                  <label for="custom-cat-icon" style="font-size:0.78rem; font-weight:700; color:var(--text-secondary); display:block; margin-bottom:4px;">Emoji / Icono</label>
-                  <input type="text" id="custom-cat-icon" class="form-control" placeholder="🐾" maxlength="4">
-                </div>
-                <div>
-                  <label for="custom-cat-color" style="font-size:0.78rem; font-weight:700; color:var(--text-secondary); display:block; margin-bottom:4px;">Color</label>
-                  <input type="color" id="custom-cat-color" class="form-control" value="#0d9488" style="height:42px; padding:4px;">
-                </div>
-              </div>
-              <button type="submit" class="btn btn-accent" style="width:100%;">Añadir Categoría</button>
-            </form>
+          <div class="search-wrap">
+            <span class="search-ico">🔍</span>
+            <input type="text" id="search-input" class="input-control" placeholder="Buscar concepto, banco o categoría...">
           </div>
+
+          <div id="filter-banner" class="filter-banner" style="display:none;">
+            <span id="filter-banner-text"></span>
+            <button type="button" class="btn-outline" style="padding:4px 8px; font-size:0.72rem;" onclick="App.clearActiveFilter()">Quitar</button>
+          </div>
+
+          <div id="tx-list"></div>
+        </div>
+      </section>
+
+      <!-- ================= TAB 2: ANÁLISIS ================= -->
+      <section id="view-analisis" class="view">
+        <div class="period-pills">
+          <button class="period-pill" data-period="week">Semana</button>
+          <button class="period-pill active" data-period="month">Mes</button>
+          <button class="period-pill" data-period="all">Histórico</button>
         </div>
 
         <div class="card">
           <div class="card-header">
-            <div>
-              <h3 class="card-title">Exportación, Copias de Seguridad y Datos</h3>
-              <p class="card-subtitle">Compatible con Excel (CSV) y backups JSON de versiones anteriores</p>
-            </div>
+            <h2 class="card-title">Presupuesto del Mes</h2>
           </div>
-          <div style="display:flex; flex-wrap:wrap; gap:10px;">
-            <button class="btn btn-outline" onclick="App.exportCSV()">📊 Exportar Excel (CSV)</button>
-            <button class="btn btn-outline" onclick="App.exportJSON()">💾 Descargar Backup JSON</button>
-            <button class="btn btn-outline" onclick="document.getElementById('import-json-input').click()">📂 Restaurar JSON</button>
-            <button class="btn btn-outline" onclick="App.loadDemo()">✨ Cargar Datos Demo</button>
-            <button class="btn btn-soft-danger" onclick="App.clearAllData()">🗑️ Borrar Todo</button>
-            <input type="file" id="import-json-input" accept=".json" style="display:none;" onchange="App.importJSON(event)">
+          <input type="number" id="budget-input" class="input-control mono" inputmode="decimal" placeholder="Ej. 2800000" onchange="App.updateBudget(this.value)">
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Gastos por Categoría</h2>
+            <span style="font-size:0.72rem; color:var(--text-muted);">Toca para filtrar</span>
           </div>
+          <div class="chart-box">
+            <canvas id="category-chart"></canvas>
+          </div>
+          <div id="cat-breakdown" style="margin-top:12px;"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Gasto por Banco / Tarjeta</h2>
+          </div>
+          <div id="bank-breakdown"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Mes Anterior vs. Mes Actual</h2>
+          </div>
+          <div class="chart-box" style="height:190px;">
+            <canvas id="comparison-chart"></canvas>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= TAB 3: AJUSTES ================= -->
+      <section id="view-ajustes" class="view">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Estilo IA y Colores</h2>
+          </div>
+          <div class="swatch-row">
+            <button class="swatch-btn active" data-palette-btn="aurora" onclick="App.setPalette('aurora')">
+              <span class="swatch-dot" style="background:linear-gradient(135deg,#06b6d4,#a855f7);"></span> Aurora
+            </button>
+            <button class="swatch-btn" data-palette-btn="cyber" onclick="App.setPalette('cyber')">
+              <span class="swatch-dot" style="background:linear-gradient(135deg,#10b981,#3b82f6);"></span> Cyber
+            </button>
+            <button class="swatch-btn" data-palette-btn="sunset" onclick="App.setPalette('sunset')">
+              <span class="swatch-dot" style="background:linear-gradient(135deg,#f97316,#ec4899);"></span> Neón
+            </button>
+          </div>
+          <button class="btn-outline" style="width:100%;" onclick="App.toggleTheme()">Cambiar Modo Claro / Oscuro</button>
+        </div>
+
+        <!-- Credit Card Active Quotas (Hidden automatically if none) -->
+        <div class="card" id="credit-card-section" style="display:none;">
+          <div class="card-header">
+            <h2 class="card-title">💳 Cuotas Activas</h2>
+          </div>
+          <div id="credit-list"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Respaldo y Datos</h2>
+          </div>
+          <div class="actions-grid">
+            <button class="btn-outline" onclick="App.exportCSV()">📊 Excel (CSV)</button>
+            <button class="btn-outline" onclick="App.exportJSON()">💾 Backup JSON</button>
+            <button class="btn-outline" onclick="document.getElementById('import-file').click()">📂 Restaurar</button>
+            <button class="btn-outline" onclick="App.loadDemo()">✨ Datos Demo</button>
+          </div>
+          <button class="btn-danger-soft" style="width:100%; margin-top:10px;" onclick="App.clearAll()">🗑️ Borrar todos los datos</button>
+          <input type="file" id="import-file" accept=".json" style="display:none;" onchange="App.importJSON(event)">
         </div>
       </section>
     </main>
+
+    <!-- FIXED 3-TAB BOTTOM NAV -->
+    <nav class="bottom-nav" aria-label="Navegación">
+      <button class="nav-btn active" data-nav="inicio">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+        <span>Inicio</span>
+      </button>
+      <button class="nav-btn" data-nav="analisis">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+        <span>Análisis</span>
+      </button>
+      <button class="nav-btn" data-nav="ajustes">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.01a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.01a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        <span>Ajustes</span>
+      </button>
+    </nav>
   </div>
 
-  <!-- MOBILE BOTTOM NAV -->
-  <nav class="mobile-nav" aria-label="Navegación móvil">
-    <button class="mobile-nav-btn active" data-nav="resumen">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="2"/><rect x="14" y="3" width="7" height="5" rx="2"/><rect x="14" y="12" width="7" height="9" rx="2"/><rect x="3" y="16" width="7" height="5" rx="2"/></svg>
-      <span>Resumen</span>
-    </button>
-    <button class="mobile-nav-btn" data-nav="movimientos">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
-      <span>Historial</span>
-    </button>
-    <button class="mobile-nav-btn" data-nav="metas">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>
-      <span>Metas</span>
-    </button>
-    <button class="mobile-nav-btn" data-nav="cuotas">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
-      <span>Cuotas</span>
-    </button>
-    <button class="mobile-nav-btn" data-nav="ajustes">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83"/></svg>
-      <span>Ajustes</span>
-    </button>
-  </nav>
-
-  <!-- MOBILE FLOATING ACTION BUTTON -->
-  <button class="fab-mobile" id="fab-new-tx" onclick="App.openTxModal()" aria-label="Nuevo movimiento">+</button>
-
-  <!-- ================= MODAL: NUEVO / EDITAR MOVIMIENTO ================= -->
-  <div id="tx-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="tx-modal-title">
-    <div class="modal-panel">
-      <div class="modal-header">
-        <h3 id="tx-modal-title">Nuevo Movimiento</h3>
-        <button class="btn-micro" onclick="App.closeModal('tx-modal')" aria-label="Cerrar">✕</button>
+  <!-- EDIT BOTTOM SHEET MODAL -->
+  <div id="edit-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-sheet">
+      <div class="card-header">
+        <h3 class="card-title">Editar Movimiento</h3>
+        <button class="btn-del" onclick="App.closeEditModal()" aria-label="Cerrar">✕</button>
       </div>
-
-      <div class="type-toggle">
-        <button type="button" id="modal-tab-gasto" class="active-expense" onclick="App.setTxTypeMode('gasto')">Gasto</button>
-        <button type="button" id="modal-tab-ingreso" onclick="App.setTxTypeMode('ingreso')">Ingreso</button>
-      </div>
-
-      <form id="tx-form">
-        <div class="form-group">
-          <label for="tx-amount">Monto</label>
-          <input type="number" id="tx-amount" class="form-control mono" step="any" placeholder="0" required>
-          <div id="quick-amounts-wrap" class="quick-amounts"></div>
-        </div>
-
-        <div class="grid-2" style="margin-bottom:14px;">
+      <form id="edit-form">
+        <div class="form-grid-2">
           <div>
-            <label for="tx-category" style="font-size:0.78rem; font-weight:700; color:var(--text-secondary); display:block; margin-bottom:5px;">Categoría</label>
-            <select id="tx-category" class="form-control" required></select>
+            <label class="field-label" for="e-amount">Monto ($)</label>
+            <input type="number" id="e-amount" class="input-control mono" inputmode="decimal" step="any" required>
           </div>
           <div>
-            <label for="tx-date" style="font-size:0.78rem; font-weight:700; color:var(--text-secondary); display:block; margin-bottom:5px;">Fecha</label>
-            <input type="date" id="tx-date" class="form-control" required>
+            <label class="field-label" for="e-category">Categoría</label>
+            <select id="e-category" class="input-control"></select>
           </div>
         </div>
-
-        <div id="tx-expense-fields">
-          <div class="grid-2" style="margin-bottom:14px;">
-            <div>
-              <label for="tx-method" style="font-size:0.78rem; font-weight:700; color:var(--text-secondary); display:block; margin-bottom:5px;">Medio de Pago</label>
-              <select id="tx-method" class="form-control">
-                <option value="Efectivo">💵 Efectivo</option>
-                <option value="Transferencia / Débito">📱 Nequi / Débito</option>
-                <option value="Crédito">💳 Tarjeta Crédito</option>
-              </select>
-            </div>
-            <div>
-              <label for="tx-nature" style="font-size:0.78rem; font-weight:700; color:var(--text-secondary); display:block; margin-bottom:5px;">Naturaleza</label>
-              <select id="tx-nature" class="form-control">
-                <option value="Variable">Variable</option>
-                <option value="Fijo">Fijo (Obligatorio)</option>
-              </select>
-            </div>
+        <div class="form-grid-2">
+          <div>
+            <label class="field-label" for="e-desc">Descripción</label>
+            <input type="text" id="e-desc" class="input-control">
           </div>
-
-          <div id="tx-installments-wrap" class="form-group" style="display:none;">
-            <label for="tx-installments">Número de Cuotas</label>
-            <select id="tx-installments" class="form-control">
-              <option value="1">1 Cuota</option>
-              <option value="2">2 Cuotas</option>
-              <option value="3">3 Cuotas</option>
-              <option value="6">6 Cuotas</option>
-              <option value="12">12 Cuotas</option>
-              <option value="18">18 Cuotas</option>
-              <option value="24">24 Cuotas</option>
-            </select>
-            <div id="tx-installment-preview" style="font-size:0.76rem; color:var(--warning); font-weight:600; margin-top:5px;"></div>
+          <div>
+            <label class="field-label" for="e-date">Fecha</label>
+            <input type="date" id="e-date" class="input-control">
           </div>
         </div>
-
-        <div class="form-group">
-          <label for="tx-desc">Descripción</label>
-          <input type="text" id="tx-desc" class="form-control" placeholder="Ej. Almuerzo, Mercado, Salario...">
-        </div>
-
-        <button type="submit" id="tx-submit-btn" class="btn-primary-cta">Guardar Gasto</button>
+        <div id="edit-bank-grid" style="margin-bottom:14px;"></div>
+        <button type="submit" class="btn-ai">Guardar Cambios</button>
       </form>
     </div>
   </div>
 
-  <!-- ================= MODAL: NUEVA META ================= -->
-  <div id="goal-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="goal-modal-title">
-    <div class="modal-panel">
-      <div class="modal-header">
-        <h3 id="goal-modal-title">Nueva Meta de Ahorro</h3>
-        <button class="btn-micro" onclick="App.closeModal('goal-modal')" aria-label="Cerrar">✕</button>
-      </div>
-      <form id="goal-form">
-        <div class="grid-2" style="margin-bottom:14px;">
-          <div>
-            <label for="goal-name" style="font-size:0.78rem; font-weight:700; color:var(--text-secondary); display:block; margin-bottom:5px;">Nombre</label>
-            <input type="text" id="goal-name" class="form-control" placeholder="Ej. Fondo de Emergencia" required>
-          </div>
-          <div>
-            <label for="goal-icon" style="font-size:0.78rem; font-weight:700; color:var(--text-secondary); display:block; margin-bottom:5px;">Icono</label>
-            <input type="text" id="goal-icon" class="form-control" value="🎯" maxlength="4">
-          </div>
-        </div>
-        <div class="grid-2" style="margin-bottom:16px;">
-          <div>
-            <label for="goal-target" style="font-size:0.78rem; font-weight:700; color:var(--text-secondary); display:block; margin-bottom:5px;">Monto Objetivo</label>
-            <input type="number" id="goal-target" class="form-control mono" placeholder="5000000" required>
-          </div>
-          <div>
-            <label for="goal-saved" style="font-size:0.78rem; font-weight:700; color:var(--text-secondary); display:block; margin-bottom:5px;">Ahorro Inicial</label>
-            <input type="number" id="goal-saved" class="form-control mono" placeholder="0">
-          </div>
-        </div>
-        <button type="submit" class="btn-primary-cta">Crear Meta</button>
-      </form>
-    </div>
-  </div>
-
-  <!-- ================= MODAL: NUEVA PLANTILLA RECURRENTE ================= -->
-  <div id="recurring-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="rec-modal-title">
-    <div class="modal-panel">
-      <div class="modal-header">
-        <h3 id="rec-modal-title">Nueva Plantilla Recurrente</h3>
-        <button class="btn-micro" onclick="App.closeModal('recurring-modal')" aria-label="Cerrar">✕</button>
-      </div>
-      <form id="recurring-form">
-        <div class="grid-2" style="margin-bottom:14px;">
-          <div>
-            <label for="rec-type" style="font-size:0.78rem; font-weight:700; color:var(--text-secondary); display:block; margin-bottom:5px;">Tipo</label>
-            <select id="rec-type" class="form-control" onchange="App.updateRecurringCategories()">
-              <option value="gasto">Gasto Fijo</option>
-              <option value="ingreso">Ingreso Fijo</option>
-            </select>
-          </div>
-          <div>
-            <label for="rec-day" style="font-size:0.78rem; font-weight:700; color:var(--text-secondary); display:block; margin-bottom:5px;">Día del Mes</label>
-            <input type="number" id="rec-day" class="form-control mono" min="1" max="28" value="1" required>
-          </div>
-        </div>
-        <div class="form-group">
-          <label for="rec-desc">Descripción</label>
-          <input type="text" id="rec-desc" class="form-control" placeholder="Ej. Arriendo, Internet, Nómina" required>
-        </div>
-        <div class="grid-2" style="margin-bottom:16px;">
-          <div>
-            <label for="rec-amount" style="font-size:0.78rem; font-weight:700; color:var(--text-secondary); display:block; margin-bottom:5px;">Monto</label>
-            <input type="number" id="rec-amount" class="form-control mono" required>
-          </div>
-          <div>
-            <label for="rec-category" style="font-size:0.78rem; font-weight:700; color:var(--text-secondary); display:block; margin-bottom:5px;">Categoría</label>
-            <select id="rec-category" class="form-control"></select>
-          </div>
-        </div>
-        <button type="submit" class="btn-primary-cta">Guardar Plantilla</button>
-      </form>
-    </div>
-  </div>
-
-  <!-- TOAST CONTAINER -->
-  <div id="toast-container" class="toast-container" aria-live="polite"></div>
+  <div id="toast-wrap" class="toast-wrap" aria-live="polite"></div>
 
   <script src="js/store.js"></script>
   <script src="js/charts.js"></script>

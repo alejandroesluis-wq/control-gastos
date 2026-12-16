@@ -1,15 +1,21 @@
 {
   "name": "Control Financiero Pro",
   "short_name": "Control Pro",
-  "description": "PWA inteligente para control de gastos, ingresos, presupuestos, metas de ahorro y cuotas.",
+  "description": "PWA inteligente y compacta para registrar gastos e ingresos con tus bancos y tarjetas de crédito.",
   "start_url": "./index.html",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#0c1211",
-  "theme_color": "#0d9488",
+  "background_color": "#080b14",
+  "theme_color": "#080b14",
   "icons": [
     {
-      "src": "https://cdn-icons-png.flaticon.com/512/550/550138.png",
+      "src": "./assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./assets/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"

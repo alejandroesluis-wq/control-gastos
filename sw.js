@@ -1,4 +1,4 @@
-const CACHE_NAME = 'gastos-app-v4';
+const CACHE_NAME = 'gastos-app-v7';
 const ASSETS = [
   './',
   './index.html',
@@ -7,6 +7,8 @@ const ASSETS = [
   './js/store.js',
   './js/charts.js',
   './js/app.js',
+  './assets/icon-192.png',
+  './assets/icon-512.png',
   'https://cdn.jsdelivr.net/npm/chart.js'
 ];
 

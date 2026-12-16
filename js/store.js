@@ -1,34 +1,81 @@
 /* =========================================================
-   Store — State, Persistence, Categories & Demo Data
+   Store — Data, Colombian Banks & Credit Cards with SVG Logos
    ========================================================= */
 
-const DEFAULT_EXPENSE_CATEGORIES = [
-  { name: 'Alimentación', icon: '🍽️', color: '#f97316' },
-  { name: 'Transporte', icon: '🚌', color: '#0ea5e9' },
-  { name: 'Vivienda', icon: '🏠', color: '#14b8a6' },
-  { name: 'Servicios/Facturas', icon: '💡', color: '#eab308' },
-  { name: 'Materiales/Estudio', icon: '📚', color: '#6366f1' },
-  { name: 'Ocio', icon: '🎬', color: '#ec4899' },
-  { name: 'Salud', icon: '🩺', color: '#10b981' },
-  { name: 'Compras', icon: '🛍️', color: '#f43f5e' },
-  { name: 'Otros', icon: '📦', color: '#64748b' }
-];
-
-const DEFAULT_INCOME_CATEGORIES = [
-  { name: 'Salario', icon: '💼', color: '#10b981' },
-  { name: 'Rendimientos / Inversión', icon: '📈', color: '#0d9488' },
-  { name: 'Ventas', icon: '🛒', color: '#06b6d4' },
-  { name: 'Honorarios', icon: '🧾', color: '#3b82f6' },
-  { name: 'Transferencias', icon: '🔄', color: '#22c55e' },
-  { name: 'Otros', icon: '✨', color: '#64748b' }
-];
-
-const CURRENCY_CONFIG = {
-  COP: { locale: 'es-CO', symbol: '$', maxDecimals: 0, quickAmounts: [5000, 15000, 30000, 50000, 100000] },
-  MXN: { locale: 'es-MX', symbol: '$', maxDecimals: 2, quickAmounts: [50, 150, 300, 500, 1000] },
-  USD: { locale: 'en-US', symbol: '$', maxDecimals: 2, quickAmounts: [5, 15, 30, 50, 100] },
-  EUR: { locale: 'es-ES', symbol: '€', maxDecimals: 2, quickAmounts: [5, 15, 30, 50, 100] }
+const BANK_LOGOS = {
+  bancolombia: `
+    <svg viewBox="0 0 36 36" width="28" height="28">
+      <rect width="36" height="36" rx="9" fill="#18181b"/>
+      <path d="M8 13.5 C15 10.5, 22 10, 28 11.5" stroke="#FDDA24" stroke-width="3.6" stroke-linecap="round" fill="none"/>
+      <path d="M8 19 C15 16, 22 15.5, 28 17" stroke="#0033A0" stroke-width="3.6" stroke-linecap="round" fill="none"/>
+      <path d="M8 24.5 C15 21.5, 22 21, 28 22.5" stroke="#E1251B" stroke-width="3.6" stroke-linecap="round" fill="none"/>
+    </svg>`,
+  nequi: `
+    <svg viewBox="0 0 36 36" width="28" height="28">
+      <rect width="36" height="36" rx="9" fill="#200020"/>
+      <rect x="7" y="9" width="4.5" height="4.5" rx="1.2" fill="#DA0081"/>
+      <path d="M12.5 26 V12 L23.5 26 V10" stroke="#ffffff" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    </svg>`,
+  popular: `
+    <svg viewBox="0 0 36 36" width="28" height="28">
+      <rect width="36" height="36" rx="9" fill="#00843D"/>
+      <circle cx="18" cy="18" r="9" fill="none" stroke="#FFD100" stroke-width="3.2"/>
+      <path d="M15 23 V13 H19.2 C21.5 13, 22.5 14.3, 22.5 16.2 C22.5 18.1, 21.5 19.3, 19.2 19.3 H15" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    </svg>`,
+  nu: `
+    <svg viewBox="0 0 36 36" width="28" height="28">
+      <rect width="36" height="36" rx="9" fill="#820AD1"/>
+      <text x="18" y="23.5" text-anchor="middle" fill="#ffffff" font-family="Plus Jakarta Sans, sans-serif" font-weight="800" font-size="16" letter-spacing="-0.8">nu</text>
+    </svg>`,
+  serfinanza: `
+    <svg viewBox="0 0 36 36" width="28" height="28">
+      <rect width="36" height="36" rx="9" fill="#D90429"/>
+      <path d="M23 13 C21 10.5, 14 10.5, 13.5 14.2 C13 17.6, 23 17.4, 22.5 21.8 C22 25.5, 14.8 25.5, 12.5 23" stroke="#FFD166" stroke-width="3.4" stroke-linecap="round" fill="none"/>
+    </svg>`,
+  efectivo: `
+    <svg viewBox="0 0 36 36" width="28" height="28">
+      <rect width="36" height="36" rx="9" fill="#059669"/>
+      <rect x="7" y="11" width="22" height="14" rx="3" fill="none" stroke="#a7f3d0" stroke-width="2.4"/>
+      <circle cx="18" cy="18" r="3.4" fill="#a7f3d0"/>
+    </svg>`
 };
+
+const PAYMENT_METHODS = [
+  // Cuentas y Efectivo
+  { id: 'Bancolombia', label: 'Bancolombia', group: 'cuentas', color: '#FDDA24', isCredit: false, logo: BANK_LOGOS.bancolombia },
+  { id: 'Nequi', label: 'Nequi', group: 'cuentas', color: '#DA0081', isCredit: false, logo: BANK_LOGOS.nequi },
+  { id: 'Popular', label: 'Popular', group: 'cuentas', color: '#00A859', isCredit: false, logo: BANK_LOGOS.popular },
+  { id: 'Nu', label: 'Nu', group: 'cuentas', color: '#9D4EDD', isCredit: false, logo: BANK_LOGOS.nu },
+  { id: 'Serfinanza', label: 'Serfinanza', group: 'cuentas', color: '#EF233C', isCredit: false, logo: BANK_LOGOS.serfinanza },
+  { id: 'Efectivo', label: 'Efectivo', group: 'cuentas', color: '#10B981', isCredit: false, logo: BANK_LOGOS.efectivo },
+
+  // Tarjetas de Crédito
+  { id: 'TC Bancolombia', label: 'TC Bancolombia', group: 'credito', color: '#FDDA24', isCredit: true, logo: BANK_LOGOS.bancolombia },
+  { id: 'TC Popular', label: 'TC Popular', group: 'credito', color: '#00A859', isCredit: true, logo: BANK_LOGOS.popular },
+  { id: 'TC Nu', label: 'TC Nu', group: 'credito', color: '#9D4EDD', isCredit: true, logo: BANK_LOGOS.nu },
+  { id: 'TC Serfinanza', label: 'TC Serfinanza', group: 'credito', color: '#EF233C', isCredit: true, logo: BANK_LOGOS.serfinanza }
+];
+
+const EXPENSE_CATEGORIES = [
+  { name: 'Alimentación', icon: '🍽️', color: '#fb923c' },
+  { name: 'Transporte', icon: '🚌', color: '#38bdf8' },
+  { name: 'Vivienda', icon: '🏠', color: '#2dd4bf' },
+  { name: 'Servicios/Facturas', icon: '💡', color: '#facc15' },
+  { name: 'Materiales/Estudio', icon: '📚', color: '#818cf8' },
+  { name: 'Ocio', icon: '🎬', color: '#f472b6' },
+  { name: 'Salud', icon: '🩺', color: '#34d399' },
+  { name: 'Compras', icon: '🛍️', color: '#fb7185' },
+  { name: 'Otros', icon: '📦', color: '#94a3b8' }
+];
+
+const INCOME_CATEGORIES = [
+  { name: 'Salario', icon: '💼', color: '#34d399' },
+  { name: 'Rendimientos / Inversión', icon: '📈', color: '#22d3ee' },
+  { name: 'Ventas', icon: '🛒', color: '#38bdf8' },
+  { name: 'Honorarios', icon: '🧾', color: '#818cf8' },
+  { name: 'Transferencias', icon: '🔄', color: '#4ade80' },
+  { name: 'Otros', icon: '✨', color: '#94a3b8' }
+];
 
 function safeParse(key, fallback) {
   try {
@@ -43,53 +90,46 @@ const Store = {
   records: safeParse('expenses_db', []).map(r => ({
     ...r,
     type: r.type || 'gasto',
-    installments: r.installments ? Number(r.installments) : 1
+    installments: Number(r.installments) || 1
   })),
   budgets: safeParse('budgets_db', {}),
-  categoryBudgets: safeParse('category_budgets_db', {}),
-  goals: safeParse('goals_db', []),
-  recurring: safeParse('recurring_db', []),
-  customCategories: safeParse('custom_categories_db', { gasto: [], ingreso: [] }),
   settings: {
-    theme: 'auto',      // 'auto' | 'light' | 'dark'
-    accent: 'esmeralda', // 'esmeralda' | 'oceano' | 'terracota' | 'bosque'
-    currency: 'COP',
+    theme: 'dark',       // 'dark' | 'light'
+    palette: 'aurora',   // 'aurora' | 'cyber' | 'sunset'
     ...safeParse('app_settings_db', {})
   },
 
   saveAll() {
     localStorage.setItem('expenses_db', JSON.stringify(this.records));
     localStorage.setItem('budgets_db', JSON.stringify(this.budgets));
-    localStorage.setItem('category_budgets_db', JSON.stringify(this.categoryBudgets));
-    localStorage.setItem('goals_db', JSON.stringify(this.goals));
-    localStorage.setItem('recurring_db', JSON.stringify(this.recurring));
-    localStorage.setItem('custom_categories_db', JSON.stringify(this.customCategories));
     localStorage.setItem('app_settings_db', JSON.stringify(this.settings));
   },
 
-  getCategories(type = 'gasto') {
-    const base = type === 'gasto' ? DEFAULT_EXPENSE_CATEGORIES : DEFAULT_INCOME_CATEGORIES;
-    const custom = (this.customCategories && this.customCategories[type]) || [];
-    return [...base, ...custom];
+  getPaymentMeta(methodName) {
+    if (!methodName) return PAYMENT_METHODS[5]; // Efectivo
+    const exact = PAYMENT_METHODS.find(m => m.id === methodName);
+    if (exact) return exact;
+    if (methodName.toLowerCase().includes('nequi') || methodName.toLowerCase().includes('débito')) {
+      return PAYMENT_METHODS[1]; // Nequi
+    }
+    if (methodName.toLowerCase().includes('crédito')) {
+      return PAYMENT_METHODS[6]; // TC Bancolombia
+    }
+    return { id: methodName, label: methodName, group: 'cuentas', color: '#38bdf8', isCredit: false, logo: BANK_LOGOS.efectivo };
   },
 
   getCategoryMeta(name, type = 'gasto') {
-    const all = [
-      ...this.getCategories(type),
-      ...this.getCategories(type === 'gasto' ? 'ingreso' : 'gasto')
-    ];
-    return all.find(c => c.name === name) || { name, icon: type === 'gasto' ? '💸' : '💰', color: '#64748b' };
+    const list = type === 'gasto' ? EXPENSE_CATEGORIES : INCOME_CATEGORIES;
+    return list.find(c => c.name === name) ||
+      [...EXPENSE_CATEGORIES, ...INCOME_CATEGORIES].find(c => c.name === name) ||
+      { name, icon: type === 'gasto' ? '💸' : '💰', color: '#94a3b8' };
   },
 
   formatMoney(amount, withSign = false, isExpense = false) {
-    const cfg = CURRENCY_CONFIG[this.settings.currency] || CURRENCY_CONFIG.COP;
     const abs = Math.abs(Number(amount) || 0);
-    const formatted = abs.toLocaleString(cfg.locale, {
-      minimumFractionDigits: 0,
-      maximumFractionDigits: cfg.maxDecimals
-    });
+    const formatted = abs.toLocaleString('es-CO', { maximumFractionDigits: 0 });
     const sign = withSign ? (isExpense ? '-' : '+') : (Number(amount) < 0 ? '-' : '');
-    return `${sign}${cfg.symbol}${formatted}`;
+    return `${sign}$${formatted}`;
   },
 
   getCurrentYearMonth() {
@@ -100,71 +140,32 @@ const Store = {
   loadDemoData() {
     const now = new Date();
     const y = now.getFullYear();
-    const m = now.getMonth(); // 0-indexed
-
-    const makeDate = (monthOffset, day, hour = 12) => {
-      const target = new Date(y, m + monthOffset, Math.min(day, 28), hour, 15);
-      return target.toISOString();
-    };
+    const m = now.getMonth();
+    const mk = (mOff, day, hr = 12) => new Date(y, m + mOff, Math.min(day, 28), hr, 15).toISOString();
 
     const ymCurr = `${y}-${String(m + 1).padStart(2, '0')}`;
-    const prevDate = new Date(y, m - 1, 1);
-    const ymPrev = `${prevDate.getFullYear()}-${String(prevDate.getMonth() + 1).padStart(2, '0')}`;
+    const prevD = new Date(y, m - 1, 1);
+    const ymPrev = `${prevD.getFullYear()}-${String(prevD.getMonth() + 1).padStart(2, '0')}`;
 
     this.records = [
-      // Mes actual
-      { id: 1001, type: 'ingreso', amount: 3400000, category: 'Salario', desc: 'Pago nómina mensual', date: makeDate(0, 1, 9) },
-      { id: 1002, type: 'ingreso', amount: 420000, category: 'Honorarios', desc: 'Asesoría diseño web', date: makeDate(0, 8, 16) },
-      { id: 1003, type: 'gasto', amount: 1100000, category: 'Vivienda', desc: 'Arriendo apartamento', method: 'Transferencia / Débito', nature: 'Fijo', installments: 1, date: makeDate(0, 2, 10) },
-      { id: 1004, type: 'gasto', amount: 235000, category: 'Servicios/Facturas', desc: 'Energía, agua e internet', method: 'Transferencia / Débito', nature: 'Fijo', installments: 1, date: makeDate(0, 4, 11) },
-      { id: 1005, type: 'gasto', amount: 380000, category: 'Alimentación', desc: 'Mercado quincenal supermercado', method: 'Transferencia / Débito', nature: 'Variable', installments: 1, date: makeDate(0, 5, 18) },
-      { id: 1006, type: 'gasto', amount: 145000, category: 'Transporte', desc: 'Recarga transporte y apps', method: 'Efectivo', nature: 'Variable', installments: 1, date: makeDate(0, 7, 8) },
-      { id: 1007, type: 'gasto', amount: 960000, category: 'Compras', desc: 'Monitor 27" escritorio', method: 'Crédito', nature: 'Variable', installments: 6, date: makeDate(0, 9, 15) },
-      { id: 1008, type: 'gasto', amount: 120000, category: 'Ocio', desc: 'Cine y cena fin de semana', method: 'Crédito', nature: 'Variable', installments: 1, date: makeDate(0, 12, 20) },
-      { id: 1009, type: 'gasto', amount: 85000, category: 'Salud', desc: 'Farmacia y vitaminas', method: 'Efectivo', nature: 'Variable', installments: 1, date: makeDate(0, 14, 13) },
-      { id: 1010, type: 'gasto', amount: 195000, category: 'Alimentación', desc: 'Almuerzos y café semanal', method: 'Transferencia / Débito', nature: 'Variable', installments: 1, date: makeDate(0, 16, 12) },
+      { id: 101, type: 'ingreso', amount: 3400000, category: 'Salario', desc: 'Nómina mensual', method: 'Bancolombia', date: mk(0, 1, 9) },
+      { id: 102, type: 'ingreso', amount: 380000, category: 'Rendimientos / Inversión', desc: 'Cajita Nu rendimientos', method: 'Nu', date: mk(0, 5, 10) },
+      { id: 103, type: 'gasto', amount: 1100000, category: 'Vivienda', desc: 'Arriendo mensual', method: 'Bancolombia', nature: 'Fijo', installments: 1, date: mk(0, 2, 10) },
+      { id: 104, type: 'gasto', amount: 245000, category: 'Alimentación', desc: 'Mercado Olímpica', method: 'TC Serfinanza', nature: 'Variable', installments: 2, date: mk(0, 6, 17) },
+      { id: 105, type: 'gasto', amount: 165000, category: 'Servicios/Facturas', desc: 'Internet y energía', method: 'Nequi', nature: 'Fijo', installments: 1, date: mk(0, 8, 11) },
+      { id: 106, type: 'gasto', amount: 720000, category: 'Compras', desc: 'Audífonos Bluetooth', method: 'TC Nu', nature: 'Variable', installments: 6, date: mk(0, 10, 15) },
+      { id: 107, type: 'gasto', amount: 120000, category: 'Transporte', desc: 'Combustible y transporte', method: 'Popular', nature: 'Variable', installments: 1, date: mk(0, 12, 8) },
+      { id: 108, type: 'gasto', amount: 65000, category: 'Ocio', desc: 'Cine y café', method: 'Efectivo', nature: 'Variable', installments: 1, date: mk(0, 14, 19) },
+      { id: 109, type: 'gasto', amount: 420000, category: 'Salud', desc: 'Consulta y lentes', method: 'TC Bancolombia', nature: 'Variable', installments: 3, date: mk(0, 15, 14) },
 
-      // Mes anterior (-1)
-      { id: 2001, type: 'ingreso', amount: 3400000, category: 'Salario', desc: 'Pago nómina mensual', date: makeDate(-1, 1, 9) },
-      { id: 2002, type: 'ingreso', amount: 180000, category: 'Rendimientos / Inversión', desc: 'Rendimientos CDT / cuenta', date: makeDate(-1, 15, 10) },
-      { id: 2003, type: 'gasto', amount: 1100000, category: 'Vivienda', desc: 'Arriendo apartamento', method: 'Transferencia / Débito', nature: 'Fijo', installments: 1, date: makeDate(-1, 2, 10) },
-      { id: 2004, type: 'gasto', amount: 220000, category: 'Servicios/Facturas', desc: 'Servicios públicos', method: 'Transferencia / Débito', nature: 'Fijo', installments: 1, date: makeDate(-1, 5, 11) },
-      { id: 2005, type: 'gasto', amount: 610000, category: 'Alimentación', desc: 'Mercado y restaurantes', method: 'Transferencia / Débito', nature: 'Variable', installments: 1, date: makeDate(-1, 11, 14) },
-      { id: 2006, type: 'gasto', amount: 480000, category: 'Materiales/Estudio', desc: 'Curso certificación técnica', method: 'Crédito', nature: 'Variable', installments: 3, date: makeDate(-1, 14, 19) },
-      { id: 2007, type: 'gasto', amount: 210000, category: 'Ocio', desc: 'Salida con amigos', method: 'Efectivo', nature: 'Variable', installments: 1, date: makeDate(-1, 20, 21) },
-
-      // Hace 2 meses (-2)
-      { id: 3001, type: 'ingreso', amount: 3250000, category: 'Salario', desc: 'Pago nómina mensual', date: makeDate(-2, 1, 9) },
-      { id: 3002, type: 'gasto', amount: 1100000, category: 'Vivienda', desc: 'Arriendo apartamento', method: 'Transferencia / Débito', nature: 'Fijo', installments: 1, date: makeDate(-2, 2, 10) },
-      { id: 3003, type: 'gasto', amount: 540000, category: 'Alimentación', desc: 'Mercado mensual', method: 'Transferencia / Débito', nature: 'Variable', installments: 1, date: makeDate(-2, 9, 17) },
-      { id: 3004, type: 'gasto', amount: 290000, category: 'Transporte', desc: 'Transporte y mantenimiento', method: 'Efectivo', nature: 'Variable', installments: 1, date: makeDate(-2, 18, 12) }
+      // Mes anterior
+      { id: 201, type: 'ingreso', amount: 3400000, category: 'Salario', desc: 'Nómina mensual', method: 'Bancolombia', date: mk(-1, 1, 9) },
+      { id: 202, type: 'gasto', amount: 1100000, category: 'Vivienda', desc: 'Arriendo mensual', method: 'Bancolombia', nature: 'Fijo', installments: 1, date: mk(-1, 2, 10) },
+      { id: 203, type: 'gasto', amount: 580000, category: 'Alimentación', desc: 'Supermercado y salidas', method: 'Nequi', nature: 'Variable', installments: 1, date: mk(-1, 11, 13) },
+      { id: 204, type: 'gasto', amount: 310000, category: 'Servicios/Facturas', desc: 'Servicios hogar', method: 'Popular', nature: 'Fijo', installments: 1, date: mk(-1, 14, 10) }
     ];
 
-    this.budgets = {
-      [ymCurr]: 2800000,
-      [ymPrev]: 2700000
-    };
-
-    this.categoryBudgets = {
-      'Alimentación': 650000,
-      'Transporte': 250000,
-      'Ocio': 250000,
-      'Servicios/Facturas': 280000
-    };
-
-    this.goals = [
-      { id: 501, name: 'Fondo de Emergencia', icon: '🛡️', target: 6000000, saved: 2450000, color: '#0d9488' },
-      { id: 502, name: 'Viaje Vacaciones', icon: '✈️', target: 2500000, saved: 1100000, color: '#0284c7' },
-      { id: 503, name: 'Renovar Portátil', icon: '💻', target: 3800000, saved: 950000, color: '#f97316' }
-    ];
-
-    this.recurring = [
-      { id: 701, type: 'gasto', desc: 'Arriendo apartamento', amount: 1100000, category: 'Vivienda', method: 'Transferencia / Débito', nature: 'Fijo', day: 2 },
-      { id: 702, type: 'gasto', desc: 'Internet y telefonía', amount: 115000, category: 'Servicios/Facturas', method: 'Transferencia / Débito', nature: 'Fijo', day: 5 },
-      { id: 703, type: 'gasto', desc: 'Suscripción Gimnasio', amount: 95000, category: 'Salud', method: 'Crédito', nature: 'Fijo', day: 10 },
-      { id: 704, type: 'ingreso', desc: 'Pago nómina mensual', amount: 3400000, category: 'Salario', day: 1 }
-    ];
-
+    this.budgets = { [ymCurr]: 2800000, [ymPrev]: 2600000 };
     this.saveAll();
   }
 };
